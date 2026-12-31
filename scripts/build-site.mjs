@@ -58,8 +58,9 @@ for (const entry of ["favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "as
 // The built site is served from /dio-intro/ in production but can also be
 // previewed from the dist directory locally. Relative asset paths support both.
 const localHtml = html
-  .replaceAll('/dio-intro/assets/', 'assets/')
-  .replaceAll('/dio-intro/favicon.svg', 'favicon.svg');
+  .replace('href="/dio-intro/assets/styles.css"', 'href="assets/styles.css"')
+  .replace('src="/dio-intro/assets/app.js"', 'src="assets/app.js"')
+  .replace('href="/dio-intro/favicon.svg"', 'href="favicon.svg"');
 await fs.writeFile(path.join(out, "index.html"), localHtml, "utf8");
 
 await fs.mkdir(path.join(out, "en"), { recursive: true });
@@ -71,8 +72,9 @@ const englishHtml = html
   .replace('<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/">', '<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/en/">')
   .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">')
   .replace('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="cs_CZ">')
-  .replace('/dio-intro/assets/', '../assets/')
-  .replace('/dio-intro/favicon.svg', '../favicon.svg');
+  .replace('href="/dio-intro/assets/styles.css"', 'href="../assets/styles.css"')
+  .replace('src="/dio-intro/assets/app.js"', 'src="../assets/app.js"')
+  .replace('href="/dio-intro/favicon.svg"', 'href="../favicon.svg"');
 if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
