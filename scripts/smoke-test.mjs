@@ -35,7 +35,7 @@ for (const language of ["cs", "en"]) {
 pass("all visible and placeholder strings exist in Czech and English");
 
 const expectedDimensions = ["entity", "representation", "interpretation", "trust", "relationship", "reconstruction"];
-assert.deepEqual(dimensions.map(d => d.id), expectedDimensions, "DIMS must keep the six canonical dimension keys");
+assert.deepEqual(Array.from(dimensions, d => d.id), expectedDimensions, "DIMS must keep the six canonical dimension keys");
 for (const dim of dimensions) {
   if (!html.includes('id="' + dim.id + '"') || !html.includes('name="' + dim.id + '"')) {
     fail("dimension form mapping", dim.id + " is not mapped to a form field");
