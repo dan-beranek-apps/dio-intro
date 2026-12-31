@@ -5,7 +5,7 @@
 DIO Intro is a Czech-first, English-parallel browser application introducing Digital Identity Optimization through an interactive entity exploration experience.
 
 ## Target public URL
-https://apps.danielberanek.cz/dio-intro/ (served by the central Apps-domain Pages site; integration PR pending).
+https://apps.danielberanek.cz/dio-intro/ (served directly by the central Apps-domain Pages host; no intermediate landing page).
 
 ## AK-01 phases
 - **AK-01.1 — Web Application:** introductory experience, Semantic Connectome, entity exploration, local evidence overview, Czech and English content.
@@ -22,6 +22,10 @@ Preview the built site with a local static server (ES modules are not reliably l
     python -m http.server 8000 --directory dist
 
 Then open http://localhost:8000/ (Czech) or http://localhost:8000/en/ (English). The command serves only the generated static files; the application itself does not require Python.
+
+## Canonical identity
+
+The application identity is governed by the pinned DIO/ODI Entity Registry snapshot in `metadata/entity-registry.snapshot.json`. Its immutable release is recorded in `metadata/entity-registry.lock.json`; CI verifies the snapshot byte-for-byte and checks the published JSON-LD graph.
 
 ## Canonical references
 - [DIO/ODI Manifest](https://danielberanek.cz/manifest-dio/)

@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://apps.danielberanek.cz/dio-intro/sitemap.xml

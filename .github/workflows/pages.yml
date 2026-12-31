@@ -28,6 +28,9 @@ jobs:
         run: |
           node --check assets/app.js
           node --check scripts/build-site.mjs
+          node --check scripts/validate-entity-registry.mjs
+      - name: Validate immutable Entity Registry pin
+        run: node scripts/validate-entity-registry.mjs
       - name: Build and validate
         run: node scripts/build-site.mjs
       - name: Static smoke tests

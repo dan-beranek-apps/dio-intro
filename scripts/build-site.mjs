@@ -15,7 +15,9 @@ const required = [
   "docs/PRODUCT-BRIEF.md",
   "docs/ARCHITECTURE.md",
   "docs/CONTENT-SOURCES.md",
-  "schemas/assessment.schema.json"
+  "schemas/assessment.schema.json",
+  "metadata/entity-registry.lock.json",
+  "metadata/entity-registry.snapshot.json"
 ];
 
 for (const file of required) {
@@ -30,6 +32,7 @@ const schema = JSON.parse(await fs.readFile(path.join(root, "schemas/assessment.
 
 const checks = [
   ["canonical vocabulary link", html.includes("vocab.danielberanek.cz/dio-odi/")],
+  ["registry-backed application identity", html.includes("https://apps.danielberanek.cz/dio-intro/#software")],
   ["ORKG comparison link", html.includes("orkg.org/comparisons/R2005150")],
   ["Czech and English strings", js.includes("cs:{") && js.includes("en:{")],
   ["six Semantic Connectome dimensions", ["entity","representation","interpretation","trust","relationship","reconstruction"].every(x => js.includes('id:"' + x + '"'))],
@@ -50,7 +53,7 @@ if (process.exitCode) throw new Error("Static validation failed.");
 await fs.rm(out, { recursive: true, force: true });
 await fs.mkdir(out, { recursive: true });
 
-for (const entry of ["favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "assets", "schemas"]) {
+for (const entry of ["favicon.svg", "llms.txt", "assets", "schemas"]) {
   const src = path.join(root, entry);
   try { await fs.cp(src, path.join(out, entry), { recursive: true }); }
   catch (error) { if (error.code !== "ENOENT") throw error; }
@@ -65,7 +68,7 @@ const localHtml = html
 await fs.writeFile(path.join(out, "index.html"), localHtml, "utf8");
 
 await fs.mkdir(path.join(out, "en"), { recursive: true });
-const englishHtml = html
+let englishHtml = html
   .replace('<html lang="cs">', '<html lang="en">')
   .replace('<title>DIO Intro — Co si o vaší značce skládá digitální svět?</title>', '<title>DIO Intro — What identity does the digital world reconstruct?</title>')
   .replace('content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky."', 'content="Explore Digital Identity Optimization, digital identity representations, interpretation and reconstruction."')
@@ -84,6 +87,17 @@ const englishHtml = html
   .replace('href="/dio-intro/assets/styles.css"', 'href="../assets/styles.css"')
   .replace('src="/dio-intro/assets/app.js"', 'src="../assets/app.js"')
   .replace('href="/dio-intro/favicon.svg"', 'href="../favicon.svg"');
+const englishJsonLdMatch = englishHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+if (!englishJsonLdMatch) throw new Error("English page is missing JSON-LD.");
+const englishJsonLd = JSON.parse(englishJsonLdMatch[1]);
+const englishPage = englishJsonLd["@graph"].find(node => node["@type"] === "WebPage");
+if (!englishPage) throw new Error("English page graph node was not generated.");
+englishPage["@id"] = "https://apps.danielberanek.cz/dio-intro/en/#webpage";
+englishPage.url = "https://apps.danielberanek.cz/dio-intro/en/";
+englishPage.name = "DIO Intro — What identity does the digital world reconstruct?";
+englishPage.description = "An introduction to Digital Identity Optimization with an interactive exploration of entities, the Semantic Connectome and digital identity reconstruction.";
+englishPage.inLanguage = "en";
+englishHtml = englishHtml.replace(englishJsonLdMatch[0], '<script type="application/ld+json">' + JSON.stringify(englishJsonLd, null, 2) + '</script>');
 if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
