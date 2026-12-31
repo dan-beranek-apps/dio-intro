@@ -2,7 +2,7 @@
 
 - DIO/ODI Manifest: https://danielberanek.cz/manifest-dio/
 - DIO/ODI Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/
-- Semantic Connectome: https://vocab.danielberanek.cz/dio-odi/#K6
+- Semantic Connectome: https://vocab.danielberanek.cz/dio-odi/
 - DIO Methodology: https://method.danielberanek.cz/
 - DIO vs. SEO/GEO/AIO ORKG comparison: https://orkg.org/comparisons/R2005150
 - DIO Apps: https://apps.danielberanek.cz/

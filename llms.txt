@@ -9,7 +9,7 @@ The Semantic Connectome is a model of six analytically distinguishable, mutually
 Public application: https://apps.danielberanek.cz/dio-intro/
 Manifest: https://danielberanek.cz/manifest-dio/
 Reference Vocabulary: https://vocab.danielberanek.cz/dio-odi/
-Semantic Connectome: https://vocab.danielberanek.cz/dio-odi/#K6
+Semantic Connectome: https://vocab.danielberanek.cz/dio-odi/
 Methodology: https://method.danielberanek.cz/
 DIO vs SEO/GEO/AIO: https://orkg.org/comparisons/R2005150
 DIO/ODI MCP: https://mcp.danielberanek.cz/mcp

@@ -20,7 +20,7 @@ The canonical vocabulary defines DIO as an applied discipline concerned with the
 Retain veřejný kognitivní prostor / public cognitive space. It expresses the human, social-scientific and cognitive dimension of DIO's origin and scope. Do not silently substitute generic phrases such as online environment.
 
 ## Semantic Connectome
-Use the canonical preferred label Semantic Connectome (not "K6 Semantic Connectome"). Its six dimensions are analytically distinguishable and mutually conditioned, not a linear workflow: Entity, Representation, Interpretation, Trust, Relationship, Reconstruction. The local identifier #K6 remains a vocabulary identifier, not the preferred public label.
+Use the canonical preferred label Semantic Connectome. Its six dimensions are analytically distinguishable and mutually conditioned, not a linear workflow: Entity, Representation, Interpretation, Trust, Relationship and Reconstruction. Link to the canonical DIO/ODI Reference Vocabulary rather than exposing internal concept identifiers.
 
 ## Experience principles
 - Provocative question first.
