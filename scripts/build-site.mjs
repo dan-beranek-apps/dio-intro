@@ -80,6 +80,9 @@ if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
 if (!englishHtml.includes('property="og:locale:alternate" content="cs_CZ"')) throw new Error("English alternate Open Graph locale was not generated.");
 if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"')) throw new Error("English relative asset paths were not generated.");
+if (!localHtml.includes('href="assets/styles.css"') || !localHtml.includes('src="assets/app.js"') || !localHtml.includes('href="favicon.svg"')) throw new Error("Local Czech asset paths were not generated.");
+if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"') || !englishHtml.includes('href="../favicon.svg"')) throw new Error("English relative asset paths were not generated.");
+if (!englishHtml.includes('property="og:image:width" content="1200"') || !englishHtml.includes('name="twitter:image"')) throw new Error("Social preview metadata was not generated.");
 await fs.writeFile(path.join(out, "en", "index.html"), englishHtml, "utf8");
 
 console.log("Built static DIO Intro site in dist/ (CS + EN).");
