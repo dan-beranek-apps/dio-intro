@@ -5,13 +5,19 @@
 DIO Intro is a Czech-first, English-parallel browser application introducing Digital Identity Optimization through an interactive entity exploration experience.
 
 ## Target public URL
-https://apps.danielberanek.cz/dio-intro/ (served by the central Apps-domain Pages site; integration PR pending).
+https://apps.danielberanek.cz/dio-intro/ (served directly by the central Apps-domain Pages host; no intermediate landing page).
 
 ## AK-01 phases
 - **AK-01.1 — Web Application:** introductory experience, Semantic Connectome, entity exploration, local evidence overview, Czech and English content.
 - **AK-01.2 — Professional Layer:** a later extension with a comprehensive SKILL.md, Python implementation and professional/agent scripts. AK-01.2 does not block AK-01.1.
 
-## Build and hosting\n\nThis repository is the application source and build pipeline. It does not own a separate GitHub Pages site. The production domain `apps.danielberanek.cz` is served from `dan-beranek-apps/dan-beranek-apps.github.io`; DIO Intro is intended to be mounted at `/dio-intro/`. The workflow builds a distributable static site artifact (`dio-intro-site`). Publishing that artifact into the Apps host is handled as a separate reviewed repository change.\n\n## Run locally
+## Build and hosting
+
+This repository is the application source and build pipeline. It does not own a separate GitHub Pages site. The production domain `apps.danielberanek.cz` is served from `dan-beranek-apps/dan-beranek-apps.github.io`; the application is published directly at `/dio-intro/`. The CNAME remains on the central host; this application contributes a path within that host.
+
+The deployment is source-pinned and reproducible: the central host records the exact DIO Intro source commit, rebuilds the static site and verifies it against the published path before Pages deployment. The central host owns the origin-level sitemap and robots policy.
+
+## Run locally
 Requires Node.js 20 or later. No third-party packages are needed.
 
     node scripts/build-site.mjs
@@ -22,6 +28,10 @@ Preview the built site with a local static server (ES modules are not reliably l
     python -m http.server 8000 --directory dist
 
 Then open http://localhost:8000/ (Czech) or http://localhost:8000/en/ (English). The command serves only the generated static files; the application itself does not require Python.
+
+## Canonical identity
+
+The application identity is governed by the pinned DIO/ODI Entity Registry snapshot in `metadata/entity-registry.snapshot.json`. Its immutable release is recorded in `metadata/entity-registry.lock.json`; CI verifies the snapshot byte-for-byte and checks the published JSON-LD graph.
 
 ## Canonical references
 - [DIO/ODI Manifest](https://danielberanek.cz/manifest-dio/)

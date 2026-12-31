@@ -54,15 +54,25 @@ pass("interactive explorer controls are present");
 const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 if (!ldMatch) fail("structured data", "missing JSON-LD script");
 const ld = JSON.parse(ldMatch[1]);
-assert.equal(ld["@type"], "WebApplication");
-assert.equal(ld.url, "https://apps.danielberanek.cz/dio-intro/");
-const about = new Set((ld.about || []).map(x => x["@id"]));
-for (const term of ["DIO", ...expectedDimensions.map(x => x[0].toUpperCase() + x.slice(1) + "Dimension")]) {
+assert.equal(ld["@context"], "https://schema.org");
+const graph = new Map(ld["@graph"].map(node => [node["@id"], node]));
+const application = graph.get("https://apps.danielberanek.cz/dio-intro/#software");
+const page = graph.get("https://apps.danielberanek.cz/dio-intro/#webpage");
+assert.equal(application["@type"], "WebApplication");
+assert.equal(application.url, "https://apps.danielberanek.cz/dio-intro/");
+assert.equal(application.author["@id"], "https://danielberanek.cz/#person");
+assert.equal(application.creator["@id"], "https://danielberanek.cz/#person");
+assert.equal(application.isPartOf["@id"], "https://apps.danielberanek.cz/#website");
+assert.equal(application.mainEntityOfPage["@id"], page["@id"]);
+assert.equal(page.mainEntity["@id"], application["@id"]);
+const about = new Set((application.about || []).map(x => x["@id"]));
+for (const term of ["DIO", "ReferenceVocabulary", ...expectedDimensions.map(x => x[0].toUpperCase() + x.slice(1) + "Dimension")]) {
   if (!about.has("https://vocab.danielberanek.cz/dio-odi/#" + term)) {
     fail("canonical structured data", "missing DIO/ODI concept " + term);
   }
 }
-pass("JSON-LD parses and points to canonical DIO/ODI entities");
+assert.ok(!JSON.stringify(ld).includes("#K6"));
+pass("registry-aligned JSON-LD links the application, publisher, Apps host and canonical DIO/ODI concepts");
 
 assert.equal(schema.properties.schemaVersion.const, "1.0.0");
 for (const required of ["entity", "observation", "dimensions", "sources", "interpretationBoundary"]) {
@@ -90,9 +100,8 @@ await fs.access(path.join(root, "dist/assets/app.js"));
 await fs.access(path.join(root, "dist/en/index.html"));
 pass("Czech and English build routes resolve their local assets");
 
-const sitemap = await read("dist/sitemap.xml");
-assert.ok(sitemap.includes("https://apps.danielberanek.cz/dio-intro/"));
-assert.ok(sitemap.includes("https://apps.danielberanek.cz/dio-intro/en/"));
-pass("sitemap includes both language routes");
+await assert.rejects(fs.access(path.join(root, "dist/sitemap.xml")), {code:"ENOENT"});
+await assert.rejects(fs.access(path.join(root, "dist/robots.txt")), {code:"ENOENT"});
+pass("sitemap and robots policy stay centralized at the Apps-domain root");
 
 console.log("DIO Intro static smoke tests completed.");
