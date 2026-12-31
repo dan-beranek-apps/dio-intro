@@ -25,7 +25,7 @@ Then open http://localhost:8000/ (Czech) or http://localhost:8000/en/ (English).
 ## Canonical references
 - [DIO/ODI Manifest](https://danielberanek.cz/manifest-dio/)
 - [DIO/ODI Reference Vocabulary](https://vocab.danielberanek.cz/dio-odi/)
-- [Semantic Connectome](https://vocab.danielberanek.cz/dio-odi/#K6)
+- [Semantic Connectome](https://vocab.danielberanek.cz/dio-odi/)
 - [DIO Methodology](https://method.danielberanek.cz/)
 - [DIO vs. SEO, GEO and AIO — ORKG](https://orkg.org/comparisons/R2005150)
 - [DIO/ODI MCP](https://mcp.danielberanek.cz/mcp)
