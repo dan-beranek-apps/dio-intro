@@ -49,11 +49,18 @@ if (process.exitCode) throw new Error("Static validation failed.");
 await fs.rm(out, { recursive: true, force: true });
 await fs.mkdir(out, { recursive: true });
 
-for (const entry of ["index.html", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "assets", "schemas"]) {
+for (const entry of ["favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "assets", "schemas"]) {
   const src = path.join(root, entry);
   try { await fs.cp(src, path.join(out, entry), { recursive: true }); }
   catch (error) { if (error.code !== "ENOENT") throw error; }
 }
+
+// The built site is served from /dio-intro/ in production but can also be
+// previewed from the dist directory locally. Relative asset paths support both.
+const localHtml = html
+  .replaceAll('/dio-intro/assets/', 'assets/')
+  .replaceAll('/dio-intro/favicon.svg', 'favicon.svg');
+await fs.writeFile(path.join(out, "index.html"), localHtml, "utf8");
 
 await fs.mkdir(path.join(out, "en"), { recursive: true });
 const englishHtml = html
@@ -62,10 +69,13 @@ const englishHtml = html
   .replace('content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky."', 'content="Explore Digital Identity Optimization, digital identity representations, interpretation and reconstruction."')
   .replace('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/">', '<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')
   .replace('<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/">', '<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/en/">')
-  .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">');
+  .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">')
+  .replace('/dio-intro/assets/', '../assets/')
+  .replace('/dio-intro/favicon.svg', '../favicon.svg');
 if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
+if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"')) throw new Error("English relative asset paths were not generated.");
 await fs.writeFile(path.join(out, "en", "index.html"), englishHtml, "utf8");
 
 console.log("Built static DIO Intro site in dist/ (CS + EN).");
