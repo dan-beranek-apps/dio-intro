@@ -4,8 +4,8 @@
 
 DIO Intro is a Czech-first, English-parallel browser application introducing Digital Identity Optimization through an interactive entity exploration experience.
 
-## Public application
-https://apps.danielberanek.cz/dio-intro/
+## Target public URL
+https://apps.danielberanek.cz/dio-intro/ (production routing and publication pending approval)
 
 ## AK-01 phases
 - **AK-01.1 — Web Application:** introductory experience, Semantic Connectome, entity exploration, local evidence overview, Czech and English content.
