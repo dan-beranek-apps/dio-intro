@@ -88,6 +88,21 @@ if (/<script[^>]+src=["']https?:/i.test(html) || /@import\s+url\(["']?https?:/i.
 }
 pass("application runtime has no external data transport or remote runtime dependency");
 
+const routeStart = js.indexOf("function languageFromPath");
+const routeEnd = js.indexOf("\nfunction renderDim", routeStart);
+if (routeStart < 0 || routeEnd < 0) fail("direct route support", "language router is missing");
+const routeCode = js.slice(routeStart, routeEnd) + "\n({languageFromPath,localizedPath})";
+const routes = vm.runInNewContext(routeCode, { location: { search: "?mode=demo", hash: "#model" } });
+assert.equal(routes.languageFromPath("/dio-intro/en/"), "en");
+assert.equal(routes.languageFromPath("/dio-intro/en"), "en");
+assert.equal(routes.languageFromPath("/dio-intro/"), "cs");
+assert.equal(routes.localizedPath("en"), "/dio-intro/en/?mode=demo#model");
+assert.equal(routes.localizedPath("cs"), "/dio-intro/?mode=demo#model");
+assert.ok(js.includes('window.addEventListener("hashchange",applyLocationHash)'));
+assert.ok(js.includes("applyLocationHash();"));
+assert.ok(js.includes('history.replaceState(null,"",localizedPath(lang))'));
+pass("direct Czech/English routes canonicalize and preserve query strings and hash fragments");
+
 const distCs = await read("dist/index.html");
 const distEn = await read("dist/en/index.html");
 assert.match(distCs, /<html lang="cs">/);
