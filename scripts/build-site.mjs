@@ -87,9 +87,11 @@ let englishHtml = html
   .replace('href="/dio-intro/assets/styles.css"', 'href="../assets/styles.css"')
   .replace('src="/dio-intro/assets/app.js"', 'src="../assets/app.js"')
   .replace('href="/dio-intro/favicon.svg"', 'href="../favicon.svg"');
-const englishJsonLdMatch = englishHtml.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
-if (!englishJsonLdMatch) throw new Error("English page is missing JSON-LD.");
-const englishJsonLd = JSON.parse(englishJsonLdMatch[1]);
+const englishJsonLdOpen = '<script type="application/ld+json">';
+const englishJsonLdStart = englishHtml.indexOf(englishJsonLdOpen);
+const englishJsonLdEnd = englishHtml.indexOf("</script>", englishJsonLdStart);
+if (englishJsonLdStart < 0 || englishJsonLdEnd <= englishJsonLdStart) throw new Error("English page is missing JSON-LD.");
+const englishJsonLd = JSON.parse(englishHtml.slice(englishJsonLdStart + englishJsonLdOpen.length, englishJsonLdEnd));
 const englishPage = englishJsonLd["@graph"].find(node => node["@type"] === "WebPage");
 if (!englishPage) throw new Error("English page graph node was not generated.");
 englishPage["@id"] = "https://apps.danielberanek.cz/dio-intro/en/#webpage";
@@ -97,7 +99,7 @@ englishPage.url = "https://apps.danielberanek.cz/dio-intro/en/";
 englishPage.name = "DIO Intro — What identity does the digital world reconstruct?";
 englishPage.description = "An introduction to Digital Identity Optimization with an interactive exploration of entities, the Semantic Connectome and digital identity reconstruction.";
 englishPage.inLanguage = "en";
-englishHtml = englishHtml.replace(englishJsonLdMatch[0], '<script type="application/ld+json">' + JSON.stringify(englishJsonLd, null, 2) + '</script>');
+englishHtml = englishHtml.slice(0, englishJsonLdStart) + englishJsonLdOpen + JSON.stringify(englishJsonLd, null, 2) + englishHtml.slice(englishJsonLdEnd + "</script>".length);
 if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");

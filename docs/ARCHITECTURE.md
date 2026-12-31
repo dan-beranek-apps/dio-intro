@@ -9,7 +9,9 @@ AK-01.1 is a static, dependency-free browser application.
 - scripts/build-site.mjs — validates and assembles dist/.
 - .github/workflows/pages.yml — source validation and distributable artifact pipeline.
 
-The production Apps domain is hosted by the organization-level `dan-beranek-apps.github.io` repository. This repository builds and packages DIO Intro but does not deploy directly to GitHub Pages; a separate reviewed change integrates the built static files under `/dio-intro/` in the central host.\n\nThe assessment record uses schemaVersion, application, language, createdAt, assessmentType, entity, observation, dimensions, sources and interpretationBoundary. Dimension keys are entity, representation, interpretation, trust, relationship and reconstruction.
+The production Apps domain is hosted by the organization-level `dan-beranek-apps.github.io` repository. Its existing CNAME remains the single domain binding. DIO Intro is published directly at `/dio-intro/` by the central host; there is no intermediate landing page and no independent Pages deployment. The host pins this source repository to an immutable commit, rebuilds the static output and verifies that the committed `/dio-intro/` tree matches the build. The host also owns the origin-level sitemap and robots policy.
+
+The assessment record uses schemaVersion, application, language, createdAt, assessmentType, entity, observation, dimensions, sources and interpretationBoundary. Dimension keys are entity, representation, interpretation, trust, relationship and reconstruction.
 
 The app structures user-supplied information. It does not crawl the web, call an LLM, verify source claims, infer a complete identity, calculate a validated DIO score or automatically diagnose Reconstruction Failure Modes.
 

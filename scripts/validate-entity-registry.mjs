@@ -33,9 +33,11 @@ assert.equal(application.name, "DIO Intro");
 assert.equal(application.url, "https://apps.danielberanek.cz/dio-intro/");
 
 const html = await fs.readFile(path.join(root, "index.html"), "utf8");
-const match = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
-assert.ok(match, "Missing application JSON-LD");
-const document = JSON.parse(match[1]);
+const jsonLdOpen = '<script type="application/ld+json">';
+const jsonLdStart = html.indexOf(jsonLdOpen);
+const jsonLdEnd = html.indexOf("</script>", jsonLdStart);
+assert.ok(jsonLdStart >= 0 && jsonLdEnd > jsonLdStart, "Missing application JSON-LD");
+const document = JSON.parse(html.slice(jsonLdStart + jsonLdOpen.length, jsonLdEnd));
 const graph = new Map(document["@graph"].map(node => [node["@id"], node]));
 const appNode = graph.get(application["@id"]);
 assert.ok(appNode, "JSON-LD must project the registry application's canonical @id");
