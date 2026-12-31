@@ -5,13 +5,13 @@
 DIO Intro is a Czech-first, English-parallel browser application introducing Digital Identity Optimization through an interactive entity exploration experience.
 
 ## Target public URL
-https://apps.danielberanek.cz/dio-intro/ (production routing and publication pending approval)
+https://apps.danielberanek.cz/dio-intro/ (served by the central Apps-domain Pages site; integration PR pending).
 
 ## AK-01 phases
 - **AK-01.1 — Web Application:** introductory experience, Semantic Connectome, entity exploration, local evidence overview, Czech and English content.
 - **AK-01.2 — Professional Layer:** a later extension with a comprehensive SKILL.md, Python implementation and professional/agent scripts. AK-01.2 does not block AK-01.1.
 
-## Run locally
+## Build and hosting\n\nThis repository is the application source and build pipeline. It does not own a separate GitHub Pages site. The production domain `apps.danielberanek.cz` is served from `dan-beranek-apps/dan-beranek-apps.github.io`; DIO Intro is intended to be mounted at `/dio-intro/`. The workflow builds a distributable static site artifact (`dio-intro-site`). Publishing that artifact into the Apps host is handled as a separate reviewed repository change.\n\n## Run locally
 Requires Node.js 20 or later. No third-party packages are needed.
 
     node scripts/build-site.mjs
