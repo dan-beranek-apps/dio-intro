@@ -8,11 +8,13 @@ const required = [
   "index.html",
   "assets/styles.css",
   "assets/app.js",
+  "assets/social-preview.svg",
   "favicon.svg",
   "README.md",
   "docs/PRODUCT-BRIEF.md",
   "docs/ARCHITECTURE.md",
-  "docs/CONTENT-SOURCES.md"
+  "docs/CONTENT-SOURCES.md",
+  "schemas/assessment.schema.json"
 ];
 
 for (const file of required) {
@@ -23,6 +25,7 @@ for (const file of required) {
 const html = await fs.readFile(path.join(root, "index.html"), "utf8");
 const js = await fs.readFile(path.join(root, "assets/app.js"), "utf8");
 const css = await fs.readFile(path.join(root, "assets/styles.css"), "utf8");
+const schema = JSON.parse(await fs.readFile(path.join(root, "schemas/assessment.schema.json"), "utf8"));
 
 const checks = [
   ["canonical vocabulary link", html.includes("vocab.danielberanek.cz/dio-odi/")],
@@ -30,10 +33,13 @@ const checks = [
   ["Czech and English strings", js.includes("cs:{") && js.includes("en:{")],
   ["six Semantic Connectome dimensions", ["entity","representation","interpretation","trust","relationship","reconstruction"].every(x => js.includes('id:"' + x + '"'))],
   ["local JSON export", js.includes("application/json")],
-  ["reduced motion support", css.includes("prefers-reduced-motion")),
+  ["assessment schema version", schema.properties.schemaVersion.const === "1.0.0"],
+  ["reduced motion support", css.includes("prefers-reduced-motion")],
   ["mobile layout", css.includes("@media(max-width:760px)")],
-  ["no external script runtime", !/<script[^>]+src=["']https?:/i.test(html)]
+  ["no external script runtime", !/<script[^>]+src=["']https?:/i.test(html)],
+  ["no remote fetch or inference in app", !/\bfetch\s*\(/.test(js)]
 ];
+
 for (const [label, passed] of checks) {
   console.log((passed ? "PASS " : "FAIL ") + label);
   if (!passed) process.exitCode = 1;
@@ -42,10 +48,20 @@ if (process.exitCode) throw new Error("Static validation failed.");
 
 await fs.rm(out, { recursive: true, force: true });
 await fs.mkdir(out, { recursive: true });
-for (const entry of ["index.html","favicon.svg","robots.txt","sitemap.xml","llms.txt","assets"]) {
+
+for (const entry of ["index.html", "favicon.svg", "robots.txt", "sitemap.xml", "llms.txt", "assets", "schemas"]) {
   const src = path.join(root, entry);
-  try { await fs.cp(src, path.join(out, entry), { recursive: true }); } catch (error) { if (error.code !== "ENOENT") throw error; }
+  try { await fs.cp(src, path.join(out, entry), { recursive: true }); }
+  catch (error) { if (error.code !== "ENOENT") throw error; }
 }
+
 await fs.mkdir(path.join(out, "en"), { recursive: true });
-await fs.copyFile(path.join(root, "index.html"), path.join(out, "en", "index.html"));
+const englishHtml = html
+  .replace('<html lang="cs">', '<html lang="en">')
+  .replace('<title>DIO Intro — Co si o vaší značce skládá digitální svět?</title>', '<title>DIO Intro — What identity does the digital world reconstruct?</title>')
+  .replace('content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky."', 'content="Explore Digital Identity Optimization, digital identity representations, interpretation and reconstruction."')
+  .replace('href="https://apps.danielberanek.cz/dio-intro/">', 'href="https://apps.danielberanek.cz/dio-intro/en/">')
+  .replace('content="https://apps.danielberanek.cz/dio-intro/">', 'content="https://apps.danielberanek.cz/dio-intro/en/">');
+await fs.writeFile(path.join(out, "en", "index.html"), englishHtml, "utf8");
+
 console.log("Built static DIO Intro site in dist/ (CS + EN).");
