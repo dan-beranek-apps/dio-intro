@@ -15,6 +15,7 @@ https://apps.danielberanek.cz/dio-intro/ (served by the central Apps-domain Page
 Requires Node.js 20 or later. No third-party packages are needed.
 
     node scripts/build-site.mjs
+    node scripts/smoke-test.mjs
 
 Preview the built site with a local static server (ES modules are not reliably loaded from a `file://` URL):
 

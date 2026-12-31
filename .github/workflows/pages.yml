@@ -30,6 +30,8 @@ jobs:
           node --check scripts/build-site.mjs
       - name: Build and validate
         run: node scripts/build-site.mjs
+      - name: Static smoke tests
+        run: node scripts/smoke-test.mjs
       - name: Upload distributable site
         uses: actions/upload-artifact@v4
         with:
