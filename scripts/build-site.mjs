@@ -8,7 +8,7 @@ const required = [
   "index.html",
   "assets/styles.css",
   "assets/app.js",
-  "assets/social-preview.svg",
+  "assets/social-preview.svg",\n  "assets/social-preview-en.svg",
   "favicon.svg",
   "README.md",
   "docs/PRODUCT-BRIEF.md",
@@ -69,9 +69,17 @@ const englishHtml = html
   .replace('<title>DIO Intro — Co si o vaší značce skládá digitální svět?</title>', '<title>DIO Intro — What identity does the digital world reconstruct?</title>')
   .replace('content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky."', 'content="Explore Digital Identity Optimization, digital identity representations, interpretation and reconstruction."')
   .replace('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/">', '<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')
+  .replace('<meta property="og:title" content="DIO Intro — Jakou identitu z vaší značky rekonstruuje digitální svět?">', '<meta property="og:title" content="DIO Intro — What identity does the digital world reconstruct?">')
+  .replace('<meta property="og:description" content="Prozkoumejte digitální identitu, její reprezentace a to, jak ji rekonstruují lidští a strojoví pozorovatelé.">', '<meta property="og:description" content="Explore digital identity, its representations and how human and machine observers reconstruct it.">')
   .replace('<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/">', '<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/en/">')
   .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">')
   .replace('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="cs_CZ">')
+  .replace('content="https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg"', 'content="https://apps.danielberanek.cz/dio-intro/assets/social-preview-en.svg"')
+  .replace('content="DIO Intro — šest vzájemně podmíněných dimenzí digitální identity."', 'content="DIO Intro — six mutually conditioned dimensions of digital identity."')
+  .replace('<meta name="twitter:title" content="DIO Intro — Jakou identitu z vaší značky rekonstruuje digitální svět?">', '<meta name="twitter:title" content="DIO Intro — What identity does the digital world reconstruct?">')
+  .replace('<meta name="twitter:description" content="Prozkoumejte digitální identitu, její reprezentace a rekonstrukci.">', '<meta name="twitter:description" content="Explore digital identity, its representations and reconstruction.">')
+  .replace('name="twitter:image" content="https://apps.danielberanek.cz/dio-intro/assets/social-preview.svg"', 'name="twitter:image" content="https://apps.danielberanek.cz/dio-intro/assets/social-preview-en.svg"')
+  .replace('content="DIO Intro — šest dimenzí Semantic Connectome."', 'content="DIO Intro — six Semantic Connectome dimensions."')
   .replace('href="/dio-intro/assets/styles.css"', 'href="../assets/styles.css"')
   .replace('src="/dio-intro/assets/app.js"', 'src="../assets/app.js"')
   .replace('href="/dio-intro/favicon.svg"', 'href="../favicon.svg"');
@@ -79,6 +87,7 @@ if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberane
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
 if (!englishHtml.includes('property="og:locale:alternate" content="cs_CZ"')) throw new Error("English alternate Open Graph locale was not generated.");
+if (!englishHtml.includes('social-preview-en.svg')) throw new Error("English social preview was not generated.");
 if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"')) throw new Error("English relative asset paths were not generated.");
 if (!localHtml.includes('href="assets/styles.css"') || !localHtml.includes('src="assets/app.js"') || !localHtml.includes('href="favicon.svg"')) throw new Error("Local Czech asset paths were not generated.");
 if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"') || !englishHtml.includes('href="../favicon.svg"')) throw new Error("English relative asset paths were not generated.");
