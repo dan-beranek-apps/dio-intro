@@ -60,8 +60,12 @@ const englishHtml = html
   .replace('<html lang="cs">', '<html lang="en">')
   .replace('<title>DIO Intro — Co si o vaší značce skládá digitální svět?</title>', '<title>DIO Intro — What identity does the digital world reconstruct?</title>')
   .replace('content="Poznejte Digital Identity Optimization. Prozkoumejte digitální identitu entity, její reprezentace, interpretaci a rekonstrukci — česky i anglicky."', 'content="Explore Digital Identity Optimization, digital identity representations, interpretation and reconstruction."')
-  .replace('href="https://apps.danielberanek.cz/dio-intro/">', 'href="https://apps.danielberanek.cz/dio-intro/en/">')
-  .replace('content="https://apps.danielberanek.cz/dio-intro/">', 'content="https://apps.danielberanek.cz/dio-intro/en/">');
+  .replace('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/">', '<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')
+  .replace('<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/">', '<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/en/">')
+  .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">');
+if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
+if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
+if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
 await fs.writeFile(path.join(out, "en", "index.html"), englishHtml, "utf8");
 
 console.log("Built static DIO Intro site in dist/ (CS + EN).");
