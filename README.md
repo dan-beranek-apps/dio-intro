@@ -16,7 +16,11 @@ Requires Node.js 20 or later. No third-party packages are needed.
 
     node scripts/build-site.mjs
 
-Open dist/index.html or serve the dist directory with a local static server.
+Preview the built site with a local static server (ES modules are not reliably loaded from a `file://` URL):
+
+    python -m http.server 8000 --directory dist
+
+Then open http://localhost:8000/ (Czech) or http://localhost:8000/en/ (English). The command serves only the generated static files; the application itself does not require Python.
 
 ## Canonical references
 - [DIO/ODI Manifest](https://danielberanek.cz/manifest-dio/)
