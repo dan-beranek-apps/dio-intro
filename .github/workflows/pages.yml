@@ -1,4 +1,4 @@
-name: Build and deploy DIO Intro
+name: Build DIO Intro static artifact
 
 on:
   push:
@@ -9,11 +9,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: dio-intro-pages
+  group: dio-intro-build
   cancel-in-progress: true
 
 jobs:
@@ -26,21 +24,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/app.js
+          node --check scripts/build-site.mjs
       - name: Build and validate
         run: node scripts/build-site.mjs
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+      - name: Upload distributable site
+        uses: actions/upload-artifact@v4
         with:
+          name: dio-intro-site
           path: ./dist
-
-  deploy:
-    if: github.event_name != 'pull_request'
-    environment:
-      name: github-pages
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Deploy
-        uses: actions/deploy-pages@v4
+          if-no-files-found: error
+          retention-days: 30
