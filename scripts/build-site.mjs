@@ -70,11 +70,13 @@ const englishHtml = html
   .replace('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/">', '<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')
   .replace('<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/">', '<meta property="og:url" content="https://apps.danielberanek.cz/dio-intro/en/">')
   .replace('<meta property="og:locale" content="cs_CZ">', '<meta property="og:locale" content="en_US">')
+  .replace('<meta property="og:locale:alternate" content="en_US">', '<meta property="og:locale:alternate" content="cs_CZ">')
   .replace('/dio-intro/assets/', '../assets/')
   .replace('/dio-intro/favicon.svg', '../favicon.svg');
 if (!englishHtml.includes('<link rel="canonical" href="https://apps.danielberanek.cz/dio-intro/en/">')) throw new Error("English canonical URL was not generated.");
 if (!englishHtml.includes('hreflang="cs" href="https://apps.danielberanek.cz/dio-intro/"')) throw new Error("English page is missing the Czech hreflang link.");
 if (!englishHtml.includes('property="og:locale" content="en_US"')) throw new Error("English Open Graph locale was not generated.");
+if (!englishHtml.includes('property="og:locale:alternate" content="cs_CZ"')) throw new Error("English alternate Open Graph locale was not generated.");
 if (!englishHtml.includes('href="../assets/styles.css"') || !englishHtml.includes('src="../assets/app.js"')) throw new Error("English relative asset paths were not generated.");
 await fs.writeFile(path.join(out, "en", "index.html"), englishHtml, "utf8");
 
