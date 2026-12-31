@@ -1,28 +1,41 @@
 # DIO Intro
 
-**Digital Identity Optimization — explore an entity's digital identity, reconstruction and visibility.**
+**You optimize what you publish. But what identity does the digital world reconstruct?**
 
-DIO Intro is a bilingual (Czech-first, English-parallel) browser application introducing Digital Identity Optimization (DIO) through an interactive entity exploration experience.
+DIO Intro is a Czech-first, English-parallel browser application introducing Digital Identity Optimization through an interactive entity exploration experience.
 
-## Status
+## Target public URL
+https://apps.danielberanek.cz/dio-intro/ (production routing and publication pending approval)
 
-AK-01.1 — initial implementation in progress.
+## AK-01 phases
+- **AK-01.1 — Web Application:** introductory experience, Semantic Connectome, entity exploration, local evidence overview, Czech and English content.
+- **AK-01.2 — Professional Layer:** a later extension with a comprehensive SKILL.md, Python implementation and professional/agent scripts. AK-01.2 does not block AK-01.1.
 
-The first release is designed to work as a static browser application. No account, external LLM API key, installation or server-side processing is required for the introductory experience.
+## Run locally
+Requires Node.js 20 or later. No third-party packages are needed.
+
+    node scripts/build-site.mjs
+
+Preview the built site with a local static server (ES modules are not reliably loaded from a `file://` URL):
+
+    python -m http.server 8000 --directory dist
+
+Then open http://localhost:8000/ (Czech) or http://localhost:8000/en/ (English). The command serves only the generated static files; the application itself does not require Python.
 
 ## Canonical references
-
 - [DIO/ODI Manifest](https://danielberanek.cz/manifest-dio/)
 - [DIO/ODI Reference Vocabulary](https://vocab.danielberanek.cz/dio-odi/)
-- [DIO Measurement Methodology](https://method.danielberanek.cz/)
-- [DIO vs. SEO, GEO and AIO — ORKG comparison](https://orkg.org/comparisons/R2005150)
+- [Semantic Connectome](https://vocab.danielberanek.cz/dio-odi/#K6)
+- [DIO Methodology](https://method.danielberanek.cz/)
+- [DIO vs. SEO, GEO and AIO — ORKG](https://orkg.org/comparisons/R2005150)
 - [DIO/ODI MCP](https://mcp.danielberanek.cz/mcp)
 
-## Author
+## Privacy boundary
+Assessment data is processed in the browser and exported locally. No assessment backend or LLM API is used in AK-01.1. Hosting infrastructure still receives normal HTTP request metadata.
 
+## Author
 Daniel Beránek — Independent Researcher, Brno, Czech Republic  
 https://danielberanek.cz/
 
 ## Licensing
-
-Code and documentation licensing is intentionally not finalized in this initial scaffold. See `docs/licensing-decision.md` before reuse or redistribution. No third-party or canonical DIO/ODI materials are relicensed by this repository.
+Code and documentation licensing is pending per-artifact review. See docs/LICENSING-DECISION.md. No third-party or canonical DIO/ODI materials are relicensed by this repository.
